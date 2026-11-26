@@ -12,12 +12,20 @@ enough that I still know roughly what is in each of them.
 import os
 
 ENTRY_TEXT = "47"
-OUTPUT_PATH = "/output/entry.txt"
+DEFAULT_OUTPUT_DIR = "/output"
+ENTRY_FILENAME = "entry.txt"
+
+
+def resolve_output_path() -> str:
+    """Return the entry file path, honouring the grader's output dir."""
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", DEFAULT_OUTPUT_DIR)
+    return os.path.join(out_dir, ENTRY_FILENAME)
 
 
 def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
+    output_path = resolve_output_path()
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY_TEXT)
 
 
